@@ -49,6 +49,7 @@ public class Partida {
                 return false;
             }
         }
+        System.out.println("¡Enhorabuena! Has acertado la palabra: " + palabra);
         return true;
     }
 
