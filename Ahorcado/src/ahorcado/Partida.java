@@ -9,6 +9,7 @@ import java.util.Set;
 public class Partida {
 
     private final String palabra;
+    int fallos = 0;
     private final Set<Character> letrasAcertadas = new LinkedHashSet<>();
 
     public Partida(String palabra) {
