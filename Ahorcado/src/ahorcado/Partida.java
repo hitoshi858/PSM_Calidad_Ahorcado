@@ -1,16 +1,19 @@
 package ahorcado;
 
-import java.util.LinkedHashSet;
+import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Estado de una partida del ahorcado.
+ * Estado de una partida del ahorcado: la palabra, las letras acertadas
+ * y el número de fallos.
  */
 public class Partida {
 
+    public static final int MAX_FALLOS = 6;
+
     private final String palabra;
-    int fallos = 0;
-    private final Set<Character> letrasAcertadas = new LinkedHashSet<>();
+    private final Set<Character> letrasAcertadas = new HashSet<>();
+    private int fallos = 0;
 
     public Partida(String palabra) {
         if (palabra == null || palabra.isBlank()) {
@@ -23,50 +26,52 @@ public class Partida {
         return palabra;
     }
 
+    public int getFallos() {
+        return fallos;
+    }
+
     /**
-     * Procesa una letra introducida por el jugador.
+     * Procesa una letra: si está en la palabra la marca como acertada,
+     * y si no, suma un fallo.
      *
      * @return true si la letra aparece en la palabra
      */
     public boolean intentarLetra(char letra) {
-        if (!Character.isLetter(letra)) {
-            throw new IllegalArgumentException("Debe introducir una letra");
-        }
         char mayuscula = Character.toUpperCase(letra);
         if (palabra.indexOf(mayuscula) >= 0) {
             letrasAcertadas.add(mayuscula);
             return true;
         }
+        fallos++;
         return false;
     }
 
-    /**
-     * @return true cuando todas las letras de la palabra han sido acertadas
-     */
-    public boolean palabraCompleta() {
-        for (int i = 0; i < palabra.length(); i++) {
-            if (!letrasAcertadas.contains(palabra.charAt(i))) {
+    public boolean haGanado() {
+        for (char c : palabra.toCharArray()) {
+            if (!letrasAcertadas.contains(c)) {
                 return false;
             }
         }
-        System.out.println("¡Enhorabuena! Has acertado la palabra: " + palabra);
         return true;
     }
 
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
+    }
+
+    public boolean haTerminado() {
+        return haGanado() || haPerdido();
+    }
+
     /**
-     * Representa la palabra mostrando las letras acertadas en todas sus
-     * posiciones y un guion en las demás, separados por espacios.
+     * Muestra las letras acertadas en su posición y un guion en las demás.
      * Ejemplo: "JAVA" tras acertar la A -> "_ A _ A"
      */
     public String getPalabraOculta() {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < palabra.length(); i++) {
-            if (i > 0) {
-                sb.append(' ');
-            }
-            char c = palabra.charAt(i);
-            sb.append(letrasAcertadas.contains(c) ? c : '_');
+        for (char c : palabra.toCharArray()) {
+            sb.append(letrasAcertadas.contains(c) ? c : '_').append(' ');
         }
-        return sb.toString();
+        return sb.toString().trim();
     }
 }

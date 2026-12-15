@@ -15,10 +15,10 @@ public class Ahorcado {
         Scanner entrada = new Scanner(System.in);
 
         System.out.println("=== JUEGO DEL AHORCADO ===");
-        System.out.println("Palabra (" + partida.getPalabra().length() + " letras)");
+        System.out.println("Palabra de " + partida.getPalabra().length() + " letras. "
+                + "Tienes " + Partida.MAX_FALLOS + " fallos.");
 
-        while (!partida.palabraCompleta()) 
-        {
+        while (!partida.haTerminado()) {
             System.out.println();
             System.out.println("Palabra: " + partida.getPalabraOculta());
             System.out.print("Introduce una letra: ");
@@ -29,29 +29,19 @@ public class Ahorcado {
 
             if (linea.length() != 1 || !Character.isLetter(linea.charAt(0))) {
                 System.out.println("Entrada no válida: introduce una sola letra.");
-                continue;
-            }
-
-            if (partida.intentarLetra(linea.charAt(0))) {
+            } else if (partida.intentarLetra(linea.charAt(0))) {
                 System.out.println("¡Bien! La letra está en la palabra.");
-            } 
-            else 
-            {
+            } else {
                 System.out.println("La letra no está en la palabra.");
-                partida.fallos++;
-                System.out.println(DibujoAhorcado.dibujar(partida.fallos));
+                System.out.println(DibujoAhorcado.dibujar(partida.getFallos()));
             }
-        
-        
-            if (partida.fallos >= 6) 
-            {
-                System.out.println("Has perdido. La palabra era: " + partida.getPalabra());
-                return;
-            }
-        
         }
 
         System.out.println();
-        System.out.println("Palabra: " + partida.getPalabraOculta());
+        if (partida.haGanado()) {
+            System.out.println("¡Enhorabuena! Has acertado la palabra: " + partida.getPalabra());
+        } else {
+            System.out.println("Has perdido. La palabra era: " + partida.getPalabra());
+        }
     }
 }
