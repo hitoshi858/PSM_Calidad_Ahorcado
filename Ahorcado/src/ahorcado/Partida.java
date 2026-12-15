@@ -1,11 +1,15 @@
 package ahorcado;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * Estado de una partida del ahorcado.
  */
 public class Partida {
 
     private final String palabra;
+    private final Set<Character> letrasAcertadas = new LinkedHashSet<>();
 
     public Partida(String palabra) {
         if (palabra == null || palabra.isBlank()) {
@@ -19,8 +23,38 @@ public class Partida {
     }
 
     /**
-     * Representa la palabra con un guion por cada letra, separados por espacios.
-     * Ejemplo: "JAVA" -> "_ _ _ _"
+     * Procesa una letra introducida por el jugador.
+     *
+     * @return true si la letra aparece en la palabra
+     */
+    public boolean intentarLetra(char letra) {
+        if (!Character.isLetter(letra)) {
+            throw new IllegalArgumentException("Debe introducir una letra");
+        }
+        char mayuscula = Character.toUpperCase(letra);
+        if (palabra.indexOf(mayuscula) >= 0) {
+            letrasAcertadas.add(mayuscula);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * @return true cuando todas las letras de la palabra han sido acertadas
+     */
+    public boolean palabraCompleta() {
+        for (int i = 0; i < palabra.length(); i++) {
+            if (!letrasAcertadas.contains(palabra.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Representa la palabra mostrando las letras acertadas en todas sus
+     * posiciones y un guion en las demás, separados por espacios.
+     * Ejemplo: "JAVA" tras acertar la A -> "_ A _ A"
      */
     public String getPalabraOculta() {
         StringBuilder sb = new StringBuilder();
@@ -28,7 +62,8 @@ public class Partida {
             if (i > 0) {
                 sb.append(' ');
             }
-            sb.append('_');
+            char c = palabra.charAt(i);
+            sb.append(letrasAcertadas.contains(c) ? c : '_');
         }
         return sb.toString();
     }
