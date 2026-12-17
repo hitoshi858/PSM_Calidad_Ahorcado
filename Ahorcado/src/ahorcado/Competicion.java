@@ -2,10 +2,11 @@ package ahorcado;
 
 /**
  * Competición entre dos jugadores al mejor de cinco partidas.
- * En cada partida un jugador propone la palabra y el otro la adivina.
+ * En cada partida un jugador propone la palabra y el otro la adivina,
+ * y los papeles se cambian al acabar cada partida.
  * Gana la competición el primero que llega a tres victorias.
  */
-public class Competición {
+public class Competicion {
 
     public static final int MAX_PARTIDAS = 5;
     public static final int VICTORIAS_PARA_GANAR = 3;
@@ -14,7 +15,7 @@ public class Competición {
     private int partidasJugadas = 0;
     private int indiceProponente = 0;
 
-    public Competición(Jugador j1, Jugador j2) {
+    public Competicion(Jugador j1, Jugador j2) {
         if (j1 == null || j2 == null) {
             throw new IllegalArgumentException("Hacen falta dos jugadores");
         }
@@ -43,6 +44,13 @@ public class Competición {
             getProponente().incrementarPartidasGanadas();
         }
         partidasJugadas++;
+    }
+
+    /**
+     * Cambia los papeles: el que proponía pasa a adivinar y al revés.
+     */
+    public void alternarRoles() {
+        indiceProponente = 1 - indiceProponente;
     }
 
     public int getPartidasJugadas() {
