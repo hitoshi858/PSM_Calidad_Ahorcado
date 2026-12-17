@@ -21,6 +21,9 @@ public class Ahorcado {
         while (!partida.haTerminado()) {
             System.out.println();
             System.out.println("Palabra: " + partida.getPalabraOculta());
+            if (!partida.getLetrasIntentadas().isEmpty()) {
+                System.out.println("Letras usadas: " + partida.getLetrasIntentadas());
+            }
             System.out.print("Introduce una letra: ");
             if (!entrada.hasNextLine()) {
                 return;
@@ -29,11 +32,16 @@ public class Ahorcado {
 
             if (linea.length() != 1 || !Character.isLetter(linea.charAt(0))) {
                 System.out.println("Entrada no válida: introduce una sola letra.");
-            } else if (partida.intentarLetra(linea.charAt(0))) {
-                System.out.println("¡Bien! La letra está en la palabra.");
-            } else {
-                System.out.println("La letra no está en la palabra.");
-                System.out.println(DibujoAhorcado.dibujar(partida.getFallos()));
+                continue;
+            }
+
+            switch (partida.intentarLetra(linea.charAt(0))) {
+                case REPETIDA -> System.out.println("Ya habías dicho esa letra, no cuenta como intento.");
+                case ACIERTO -> System.out.println("¡Bien! La letra está en la palabra.");
+                case FALLO -> {
+                    System.out.println("La letra no está en la palabra.");
+                    System.out.println(DibujoAhorcado.dibujar(partida.getFallos()));
+                }
             }
         }
 
