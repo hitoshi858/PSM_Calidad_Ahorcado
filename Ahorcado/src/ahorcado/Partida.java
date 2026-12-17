@@ -1,11 +1,12 @@
 package ahorcado;
 
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Estado de una partida del ahorcado: la palabra, las letras acertadas
- * y el número de fallos.
+ * Estado de una partida del ahorcado: la palabra, las letras acertadas,
+ * las letras ya intentadas y el número de fallos.
  */
 public class Partida {
 
@@ -13,6 +14,7 @@ public class Partida {
 
     private final String palabra;
     private final Set<Character> letrasAcertadas = new HashSet<>();
+    private final Set<Character> letrasIntentadas = new LinkedHashSet<>();
     private int fallos = 0;
 
     public Partida(String palabra) {
@@ -31,19 +33,22 @@ public class Partida {
     }
 
     /**
-     * Procesa una letra: si está en la palabra la marca como acertada,
-     * y si no, suma un fallo.
+     * Procesa una letra. Si ya se había intentado no cuenta como intento;
+     * si está en la palabra la marca como acertada, y si no, suma un fallo.
      *
-     * @return true si la letra aparece en la palabra
+     * @return ACIERTO, FALLO o REPETIDA
      */
-    public boolean intentarLetra(char letra) {
+    public ResultadoIntento intentarLetra(char letra) {
         char mayuscula = Character.toUpperCase(letra);
+        if (!letrasIntentadas.add(mayuscula)) {
+            return ResultadoIntento.REPETIDA;
+        }
         if (palabra.indexOf(mayuscula) >= 0) {
             letrasAcertadas.add(mayuscula);
-            return true;
+            return ResultadoIntento.ACIERTO;
         }
         fallos++;
-        return false;
+        return ResultadoIntento.FALLO;
     }
 
     public boolean haGanado() {
@@ -73,5 +78,20 @@ public class Partida {
             sb.append(letrasAcertadas.contains(c) ? c : '_').append(' ');
         }
         return sb.toString().trim();
+    }
+
+    /**
+     * Letras que ya se han dicho, en el orden en que se introdujeron.
+     * Ejemplo: "A, E, S"
+     */
+    public String getLetrasIntentadas() {
+        StringBuilder sb = new StringBuilder();
+        for (char c : letrasIntentadas) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(c);
+        }
+        return sb.toString();
     }
 }
