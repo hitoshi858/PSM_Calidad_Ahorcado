@@ -111,7 +111,8 @@ final class PruebasJuegoCompleto {
                 proceso.destroyForcibly();
                 return "(el juego no terminó)";
             }
-            return pantalla.toString(StandardCharsets.UTF_8);
+            // En Windows los saltos de línea son \r\n: se dejan como \n.
+            return pantalla.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
         } catch (Exception e) {
             return "(no se pudo arrancar el juego: " + e + ")";
         }

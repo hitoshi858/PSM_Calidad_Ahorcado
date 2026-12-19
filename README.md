@@ -42,6 +42,8 @@ Comprueban que lo de la versión 1.0 sigue funcionando y prueban lo nuevo de la 
 java -cp out ahorcado.PruebasRegresion
 ```
 
+Las pruebas de la versión 1.1 se ejecutan con `java -cp out ahorcado.PruebasV11`.
+
 ## Estructura
 
 | Clase | Qué hace |
@@ -55,5 +57,6 @@ java -cp out ahorcado.PruebasRegresion
 | `SelectorPalabras` | Elige la palabra al azar (modo contra el sistema) |
 | `DibujoAhorcado` | El dibujo según los fallos |
 | `PruebasRegresion` (en `test`) | Pruebas de la 1.0 y de la 1.1 |
+| `PruebasV11` (en `test`) | Pruebas de la 1.1: letra repetida, competición, entrada y juego completo |
 
 Los diagramas de clases y de secuencia están en `clases.png` y `secuencia.png`.
